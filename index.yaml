@@ -1,0 +1,89 @@
+apiVersion: v1
+entries:
+  aviz-operator:
+  - annotations:
+      artifacthub.io/category: networking
+      artifacthub.io/crds: |
+        - kind: Tenant
+          version: v1alpha1
+          name: tenants.ones.aviznetworks.com
+          displayName: Tenant
+          description: A ONES tenant on a fabric, created and deleted in ONES
+        - kind: GPUAllocation
+          version: v1alpha1
+          name: gpuallocations.ones.aviznetworks.com
+          displayName: GPU allocation
+          description: GPU servers, or individual GPUs, attached to a tenant
+        - kind: VPCPeering
+          version: v1alpha1
+          name: vpcpeerings.ones.aviznetworks.com
+          displayName: VPC peering
+          description: A route leak between two VPCs, such as a tenant VPC and storage
+      artifacthub.io/crdsExamples: |
+        - apiVersion: ones.aviznetworks.com/v1alpha1
+          kind: Tenant
+          metadata:
+            name: tenant1
+          spec:
+            fabric: Fab101
+            description: Training cluster tenant
+            maxGpusAllowed: 64
+            shared: false
+            deletionPolicy: Delete
+        - apiVersion: ones.aviznetworks.com/v1alpha1
+          kind: GPUAllocation
+          metadata:
+            name: tenant1-servers
+          spec:
+            tenantRef: tenant1
+            scope: WholeServer
+            servers:
+            - name: hgx-su00-h00
+            - name: hgx-su00-h01
+        - apiVersion: ones.aviznetworks.com/v1alpha1
+          kind: VPCPeering
+          metadata:
+            name: tenant1-storage-route-leak
+          spec:
+            fabric: Fab101
+            vpc: tenant1-Fab101-north-south
+            peerVpc: Fab101-Storage-VPC
+            deletionPolicy: Delete
+      artifacthub.io/images: |
+        - name: aviz-operator
+          image: ghcr.io/aviznetworks/aviz-operator:v0.1.0
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: Source
+          url: https://github.com/AvizNetworks/aviz-operator
+        - name: Aviz Networks
+          url: https://aviznetworks.com
+      artifacthub.io/operator: "true"
+      artifacthub.io/operatorCapabilities: Basic Install
+      kubebuilder.io/generated-by: kubebuilder
+    apiVersion: v2
+    appVersion: v0.1.0
+    created: "2026-12-04T11:13:35.937907-08:00"
+    description: 'Kubernetes operator for Aviz ONES AI fabrics: tenants, GPU allocations
+      and VPC peerings'
+    digest: 6821c9ce450e13ac32a0b7eafebde0c24873228093d09eae322fc3c17972abf7
+    home: https://github.com/AvizNetworks/aviz-operator
+    icon: https://raw.githubusercontent.com/AvizNetworks/aviz-operator/14463e12781bb0bc00d3b5c73c9a7bf166872546/docs/images/aviz-operator-icon.png
+    keywords:
+    - kubernetes
+    - operator
+    - aviz
+    - ones
+    - gpu
+    - networking
+    maintainers:
+    - name: Aviz Networks
+      url: https://aviznetworks.com
+    name: aviz-operator
+    sources:
+    - https://github.com/AvizNetworks/aviz-operator
+    type: application
+    urls:
+    - https://github.com/AvizNetworks/aviz-operator/releases/download/v0.1.0/aviz-operator-0.1.0.tgz
+    version: 0.1.0
+generated: "2026-12-04T11:13:35.936321-08:00"

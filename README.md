@@ -1,6 +1,7 @@
 # Aviz Networks Helm Charts
 
 [![Artifact Hub](https://img.shields.io/badge/Artifact%20Hub-aviz--operator-417598?logo=artifacthub)](https://artifacthub.io/packages/search?ts_query_web=aviz-operator)
+[![Release Charts](https://github.com/AvizNetworks/charts/actions/workflows/release.yaml/badge.svg?branch=main)](https://github.com/AvizNetworks/charts/actions/workflows/release.yaml)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
 ## Usage
@@ -44,7 +45,13 @@ for the chart's values and other ways to install.
 
 ## How charts are published
 
-Each chart lives in its own repository and is packaged by that repository's
-release workflow, which attaches the `.tgz` to its GitHub release and adds the
-version to [`index.yaml`](https://aviznetworks.github.io/charts/index.yaml) on
-this repository's `gh-pages` branch. GitHub Pages serves that branch.
+Charts live under [`charts/`](charts) on the `main` branch. Every push that
+changes one runs the [Release Charts](.github/workflows/release.yaml) workflow,
+which uses [chart-releaser](https://github.com/helm/chart-releaser-action) to
+package it, create a GitHub release named `<chart>-<version>` with the `.tgz`,
+and add the version to [`index.yaml`](https://aviznetworks.github.io/charts/index.yaml)
+on the `gh-pages` branch, which GitHub Pages serves.
+
+`charts/aviz-operator` is updated by the
+[aviz-operator](https://github.com/AvizNetworks/aviz-operator) release workflow
+on every `vX.Y.Z` tag, so change that chart there rather than here.

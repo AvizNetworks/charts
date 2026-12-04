@@ -1,0 +1,47 @@
+name: Release Charts
+
+# Every push to main that changes a chart under charts/ packages it, creates a
+# GitHub release named <chart>-<version> with the .tgz, and adds that version
+# to index.yaml on the gh-pages branch, which GitHub Pages serves at
+# https://aviznetworks.github.io/charts.
+#
+# aviz-operator's release workflow pushes each new aviz-operator chart here.
+# Bump the chart's version for every change: a version that already has a
+# release is skipped.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "charts/**"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  release:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+
+      - name: Configure Git
+        run: |
+          git config user.name "$GITHUB_ACTOR"
+          git config user.email "$GITHUB_ACTOR@users.noreply.github.com"
+
+      - name: Install Helm
+        uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+
+      - name: Run chart-releaser
+        uses: helm/chart-releaser-action@92c6b97fa9f664492a2592e0d1d80bc6bf378957 # v1.9.0
+        with:
+          charts_dir: charts
+          skip_existing: true
+        env:
+          CR_TOKEN: "${{ secrets.GITHUB_TOKEN }}"

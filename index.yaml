@@ -63,10 +63,10 @@ entries:
       kubebuilder.io/generated-by: kubebuilder
     apiVersion: v2
     appVersion: v0.1.0
-    created: "2026-12-04T11:13:35.937907-08:00"
+    created: "2026-12-04T19:43:38.325687547Z"
     description: 'Kubernetes operator for Aviz ONES AI fabrics: tenants, GPU allocations
       and VPC peerings'
-    digest: 6821c9ce450e13ac32a0b7eafebde0c24873228093d09eae322fc3c17972abf7
+    digest: dbbc96d5a26abe08759dad8f32236d8a1dffc54ccc6924172acde363be4a17b3
     home: https://github.com/AvizNetworks/aviz-operator
     icon: https://raw.githubusercontent.com/AvizNetworks/aviz-operator/14463e12781bb0bc00d3b5c73c9a7bf166872546/docs/images/aviz-operator-icon.png
     keywords:
@@ -76,6 +76,7 @@ entries:
     - ones
     - gpu
     - networking
+    kubeVersion: '>=1.31.0-0'
     maintainers:
     - name: Aviz Networks
       url: https://aviznetworks.com
@@ -86,4 +87,4 @@ entries:
     urls:
     - https://github.com/AvizNetworks/aviz-operator/releases/download/v0.1.0/aviz-operator-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-04T11:13:35.936321-08:00"
+generated: "2026-12-04T19:43:38.324029427Z"

@@ -1,5 +1,14 @@
 annotations:
   artifacthub.io/category: networking
+  artifacthub.io/changes: |
+    - kind: added
+      description: The install stops with the cert-manager install command when cert-manager is missing
+    - kind: added
+      description: After install, the notes show the release's names and whether the ones-credentials Secret exists
+    - kind: changed
+      description: Install steps that are safe to re-run, ONES settings, one example per allocation type, uninstall and troubleshooting
+    - kind: changed
+      description: Same operator as chart 0.1.0 (image v0.1.0); Red Hat certification is complete
   artifacthub.io/crds: |
     - kind: Tenant
       version: v1alpha1
@@ -24,9 +33,7 @@ annotations:
       spec:
         fabric: Fab101
         description: Training cluster tenant
-        maxGpusAllowed: 64
-        shared: false
-        deletionPolicy: Delete
+        maxGpusAllowed: 32
     - apiVersion: ones.aviznetworks.com/v1alpha1
       kind: GPUAllocation
       metadata:
@@ -35,17 +42,16 @@ annotations:
         tenantRef: tenant1
         scope: WholeServer
         servers:
-        - name: hgx-su00-h00
-        - name: hgx-su00-h01
+          - name: hgx-su00-h00
+          - name: hgx-su00-h01
     - apiVersion: ones.aviznetworks.com/v1alpha1
       kind: VPCPeering
       metadata:
-        name: tenant1-storage-route-leak
+        name: tenant1-storage
       spec:
         fabric: Fab101
         vpc: tenant1-Fab101-north-south
         peerVpc: Fab101-Storage-VPC
-        deletionPolicy: Delete
   artifacthub.io/images: |
     - name: aviz-operator
       image: ghcr.io/aviznetworks/aviz-operator:v0.1.0
@@ -55,6 +61,8 @@ annotations:
       url: https://github.com/AvizNetworks/aviz-operator
     - name: Aviz Networks
       url: https://aviznetworks.com
+    - name: Red Hat certified operator (OpenShift)
+      url: https://catalog.redhat.com/en/software/container-stacks/detail/6b1824556cd42bf435a5c84b
   artifacthub.io/operator: "true"
   artifacthub.io/operatorCapabilities: Basic Install
   kubebuilder.io/generated-by: kubebuilder
@@ -63,7 +71,7 @@ appVersion: v0.1.0
 description: 'Kubernetes operator for Aviz ONES AI fabrics: tenants, GPU allocations
   and VPC peerings'
 home: https://github.com/AvizNetworks/aviz-operator
-icon: https://raw.githubusercontent.com/AvizNetworks/aviz-operator/14463e12781bb0bc00d3b5c73c9a7bf166872546/docs/images/aviz-operator-icon.png
+icon: https://raw.githubusercontent.com/AvizNetworks/aviz-operator/master/docs/images/aviz-operator-icon.png
 keywords:
 - kubernetes
 - operator
@@ -71,6 +79,7 @@ keywords:
 - ones
 - gpu
 - networking
+kubeVersion: '>=1.31.0-0'
 maintainers:
 - name: Aviz Networks
   url: https://aviznetworks.com
@@ -78,4 +87,4 @@ name: aviz-operator
 sources:
 - https://github.com/AvizNetworks/aviz-operator
 type: application
-version: 0.1.0
+version: 0.1.1

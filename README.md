@@ -22,7 +22,7 @@ You can then run `helm search repo aviz` to see the charts.
 
 | Chart | Description | Source |
 |---|---|---|
-| `aviz/aviz-operator` | Kubernetes operator for Aviz ONES AI fabrics: tenants, GPU allocations and VPC peerings | [AvizNetworks/aviz-operator](https://github.com/AvizNetworks/aviz-operator) |
+| `aviz/aviz-operator` | Kubernetes operator for Aviz ONES AI fabrics: tenants, GPU allocations, VPC peerings and network policies | [AvizNetworks/aviz-operator](https://github.com/AvizNetworks/aviz-operator) |
 
 ### Install aviz-operator
 
